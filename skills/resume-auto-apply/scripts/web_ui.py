@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import base64
+import io
 import json
 import sys
 import webbrowser
+import zipfile
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -266,8 +268,14 @@ HTML_PAGE = r"""<!DOCTYPE html>
         </details>
 
         <p style="color:var(--muted); font-size:13px; margin-top:0;">
-          点击「复制一键投递指令」并粘贴给 Antigravity 助手，助手将通过桌面浏览器打开官网、遇到手机验证码时提醒你回复，其余填表与简历上传全自动完成。
+          <strong>两种投递方式任选</strong>：① 有 AI IDE 时，点「复制一键投递指令」交给 Antigravity 全自动跑（含验证码对话协作）；② <strong>无 AI IDE 独立使用</strong>，可安装浏览器扩展点「打开招聘官网」后一键自动填表。
         </p>
+        <div style="margin-bottom:14px;padding:10px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div style="font-size:12.5px;color:#1e3a8a;">
+            <strong>独立浏览器填表扩展（Edge / Chrome）：</strong> 打开 <code>edge://extensions</code> → 开启「开发人员模式」→ 加载仓库里的 <code>browser_extension</code> 文件夹（或下载压缩包解压加载）。
+          </div>
+          <a class="btn btn-outline" href="/api/download-extension.zip">下载浏览器扩展 (.zip)</a>
+        </div>
         <div id="recList"></div>
       </div>
     </div>
@@ -633,9 +641,30 @@ def make_handler(data_dir: Path | None = None) -> type[BaseHTTPRequestHandler]:
         def log_message(self, format: str, *args: Any) -> None:
             return
 
+        def _send_cors_headers(self) -> None:
+            origin = self.headers.get("Origin", "")
+            allowed_prefixes = (
+                "chrome-extension://",
+                "extension://",
+                "moz-extension://",
+                "http://127.0.0.1",
+                "http://localhost",
+            )
+            if origin and any(origin.startswith(p) for p in allowed_prefixes):
+                self.send_header("Access-Control-Allow-Origin", origin)
+                self.send_header("Vary", "Origin")
+                self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
+                self.send_header("Access-Control-Allow-Headers", "Content-Type")
+
+        def do_OPTIONS(self) -> None:
+            self.send_response(HTTPStatus.NO_CONTENT)
+            self._send_cors_headers()
+            self.end_headers()
+
         def _send_json(self, payload: Any, status: int = HTTPStatus.OK) -> None:
             raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
             self.send_response(status)
+            self._send_cors_headers()
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
@@ -644,6 +673,7 @@ def make_handler(data_dir: Path | None = None) -> type[BaseHTTPRequestHandler]:
         def _send_html(self, html: str) -> None:
             raw = html.encode("utf-8")
             self.send_response(HTTPStatus.OK)
+            self._send_cors_headers()
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
@@ -677,11 +707,31 @@ def make_handler(data_dir: Path | None = None) -> type[BaseHTTPRequestHandler]:
             if parsed.path == "/api/applications/export.csv":
                 csv_text = ("\ufeff" + core.export_applications_csv(data_dir)).encode("utf-8")
                 self.send_response(HTTPStatus.OK)
+                self._send_cors_headers()
                 self.send_header("Content-Type", "text/csv; charset=utf-8")
                 self.send_header("Content-Length", str(len(csv_text)))
                 self.send_header("Content-Disposition", 'attachment; filename="applications.csv"')
                 self.end_headers()
                 self.wfile.write(csv_text)
+                return
+            if parsed.path == "/api/download-extension.zip":
+                ext_dir = Path(__file__).resolve().parents[3] / "browser_extension"
+                if not ext_dir.is_dir():
+                    self._send_json({"error": "Extension directory not found"}, status=HTTPStatus.NOT_FOUND)
+                    return
+                buf = io.BytesIO()
+                with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                    for item in sorted(ext_dir.rglob("*")):
+                        if item.is_file():
+                            zf.write(item, arcname=f"resume-auto-apply-extension/{item.relative_to(ext_dir).as_posix()}")
+                raw = buf.getvalue()
+                self.send_response(HTTPStatus.OK)
+                self._send_cors_headers()
+                self.send_header("Content-Type", "application/zip")
+                self.send_header("Content-Length", str(len(raw)))
+                self.send_header("Content-Disposition", 'attachment; filename="resume-auto-apply-extension.zip"')
+                self.end_headers()
+                self.wfile.write(raw)
                 return
             if parsed.path == "/api/resume-preview":
                 qs = parse_qs(parsed.query)

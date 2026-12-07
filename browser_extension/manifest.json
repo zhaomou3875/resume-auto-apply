@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Resume Auto-Apply 官网自动填表助手",
+  "version": "1.1.0",
+  "description": "独立配合本地简历控制台使用（无需打开 AI IDE）：读取本地 profile.json，在各大招聘官网一键自动填充网申表单并同步投递台账。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Resume Auto-Apply 一键填表"
+  },
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

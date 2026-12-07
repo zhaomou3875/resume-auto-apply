@@ -13,6 +13,7 @@ COPY_ITEMS = [
     "LICENSE",
     "pyproject.toml",
     "assets",
+    "browser_extension",
     "examples",
     "skills",
     "tests",

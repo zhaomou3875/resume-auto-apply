@@ -19,21 +19,22 @@
 
 ---
 
-## 工作流程
+## 双模式工作流（独立使用 / AI IDE 全自动均支持）
+
+1. **纯独立模式（无需任何 AI IDE）**：`本地 Web 控制台` + `Chrome/Edge 一键填表扩展（browser_extension/）` —— 建档、STAR 简历排版导出 PDF/Word、公司匹配、打开官网手动完成短信登录后**点一下扩展图标自动填充所有网申字段**并记入台账。
+2. **AI IDE 全自动模式（Antigravity + `win-desktop-mcp`）**：保留完整智能协作 —— AI 帮你用 STAR 法则改写润色经历、联网搜索最新在招职位、操作桌面浏览器自动上传 PDF 与逐页填表，并在短信验证码环节暂停等你回复后继续提交。
 
 ```mermaid
 flowchart LR
     A[建档/上传旧简历/导入示例] --> B{已有 PDF 简历?}
-    B -- 无 --> C[resume-builder: STAR 润色 & 生成 PDF/DOCX]
+    B -- 无 --> C[resume-builder: 生成 PDF/DOCX]
     B -- 有 --> D[校验必填项与身份证/手机号]
     C --> D
     D --> E[智能推荐公司 & 官网入口]
-    E --> F[桌面浏览器打开官网]
-    F --> G{需要短信/人机验证?}
-    G -- 是 --> H[暂停并提醒用户完成验证/回复短信码]
-    H --> I[自动填表 + 上传 PDF + 提交]
-    G -- 否 --> I
-    I --> J[写入本地投递台账 applications.json]
+    E --> F1[纯独立模式: 浏览器扩展一键填表]
+    E --> F2[AI IDE 模式: win-desktop-mcp + 短信暂停回填]
+    F1 --> J[写入本地投递台账 applications.json]
+    F2 --> J
 ```
 
 ---
@@ -83,9 +84,15 @@ python skills/resume-auto-apply/scripts/job_apply_tool.py log --company "字节�
 python skills/resume-auto-apply/scripts/job_apply_tool.py history
 ```
 
+### 4. 安装独立浏览器自动填表扩展（无需 AI IDE 也能一键填表）
+
+1. 在 Edge 打开 `edge://extensions`（或 Chrome 打开 `chrome://extensions`），打开右上角 **「开发人员模式」**；
+2. 点击 **「加载解压缩的扩展」**，选择本仓库的 `browser_extension/` 目录（或在本地控制台「公司与岗位推荐」页点击 **「下载浏览器扩展 (.zip)」** 解压加载）；
+3. 扩展会自动从 `http://127.0.0.1:18765` 同步你的档案（未开控制台时也可直接在扩展弹窗选择本地 `profile.json` 缓存）。登录任意招聘官网后点击扩展弹窗的 **「一键自动填充当前招聘页」** 即可。
+
 ---
 
-## 作为 Antigravity Plugin 安装（配合桌面自动化）
+## 作为 Antigravity Plugin 安装（AI IDE 全自动模式）
 
 1. 运行同步安装脚本，将本仓库安装到 `~/.gemini/config/plugins/resume-auto-apply`：
    ```bash
@@ -116,6 +123,7 @@ resume-auto-apply/
 ├── LICENSE                                         # MIT License
 ├── .github/workflows/ci.yml                        # GitHub Actions 跨平台测试
 ├── assets/logo.svg                                 # 插件图标
+├── browser_extension/                              # 独立 Edge/Chrome Manifest V3 自动填表扩展
 ├── examples/sample_profile.json                    # 脱敏示例档案
 ├── skills/
 │   ├── resume-auto-apply/

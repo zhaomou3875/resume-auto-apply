@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      width: 340px; margin: 0; padding: 14px;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f8fafc; color: #0f172a; font-size: 13px;
+    }
+    h1 { margin: 0 0 4px; font-size: 15px; color: #1e3a8a; }
+    .sub { font-size: 11.5px; color: #64748b; margin-bottom: 10px; }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 10px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+    }
+    .ok { background: #d1fae5; color: #065f46; }
+    .warn { background: #fef3c7; color: #92400e; }
+    input {
+      width: 100%; box-sizing: border-box; padding: 6px 8px; margin-top: 4px;
+      border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px;
+    }
+    .btn {
+      width: 100%; border: none; border-radius: 8px; padding: 9px 12px;
+      font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 6px;
+      background: #2563eb; color: #fff;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn-success { background: #059669; }
+    .btn-outline { background: #fff; color: #2563eb; border: 1px solid #2563eb; }
+    .status { margin-top: 8px; font-size: 12px; color: #334155; word-break: break-all; }
+    .small-actions { display: flex; gap: 6px; margin-top: 6px; }
+    .small-actions button { flex: 1; margin-top: 0; font-size: 12px; padding: 7px; }
+  </style>
+</head>
+<body>
+  <h1>Resume Auto-Apply 填表助手</h1>
+  <div class="sub">独立模式 · 保留 AI IDE 协助能力 · 数据仅留本机</div>
+
+  <div class="card">
+    <div class="row">
+      <strong>档案状态</strong>
+      <span id="profileBadge" class="pill warn">未加载</span>
+    </div>
+    <div id="profileSummary" style="margin-top:6px;color:#475569;font-size:12px;">正在尝试连接本地控制台...</div>
+    <label style="display:block;margin-top:8px;font-size:11px;color:#64748b;">本地控制台地址</label>
+    <div class="row">
+      <input id="serverUrl" value="http://127.0.0.1:18765" />
+      <button class="btn btn-outline" id="syncBtn" style="width:auto;margin-top:4px;padding:6px 10px;">同步</button>
+    </div>
+    <div style="margin-top:8px;">
+      <label style="font-size:11px;color:#64748b;">未开控制台？直接选择本地 profile.json 导入缓存：</label>
+      <input type="file" id="jsonFileInput" accept=".json" style="padding:3px;" />
+    </div>
+  </div>
+
+  <div class="card">
+    <button class="btn btn-success" id="fillBtn">一键自动填充当前招聘页</button>
+    <div class="small-actions">
+      <button class="btn btn-outline" id="copyPdfBtn">复制简历PDF路径</button>
+      <button class="btn btn-outline" id="logAppBtn">记入已投递</button>
+    </div>
+    <div class="status" id="statusMsg">打开任意招聘官网的网申/简历页后点击上方按钮。</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

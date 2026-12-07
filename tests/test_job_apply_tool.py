@@ -192,6 +192,27 @@ class TestJobApplyTool(unittest.TestCase):
                 )
                 with urllib.request.urlopen(req_del) as resp:
                     self.assertTrue(json.loads(resp.read().decode("utf-8"))["ok"])
+
+                # Download browser extension zip
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/download-extension.zip") as resp:
+                    zip_bytes = resp.read()
+                    with zipfile.ZipFile(io.BytesIO(zip_bytes), "r") as zf:
+                        self.assertIn("resume-auto-apply-extension/manifest.json", zf.namelist())
+
+                # CORS allows extension origin but blocks arbitrary external origins
+                req_ext_origin = urllib.request.Request(
+                    f"http://127.0.0.1:{port}/api/profile",
+                    headers={"Origin": "chrome-extension://abcdefghijklmnop"},
+                )
+                with urllib.request.urlopen(req_ext_origin) as resp:
+                    self.assertEqual(resp.headers.get("Access-Control-Allow-Origin"), "chrome-extension://abcdefghijklmnop")
+
+                req_evil_origin = urllib.request.Request(
+                    f"http://127.0.0.1:{port}/api/profile",
+                    headers={"Origin": "https://evil.example.com"},
+                )
+                with urllib.request.urlopen(req_evil_origin) as resp:
+                    self.assertIsNone(resp.headers.get("Access-Control-Allow-Origin"))
             finally:
                 server.shutdown()
                 server.server_close()
