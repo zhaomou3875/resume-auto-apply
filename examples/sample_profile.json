@@ -1,0 +1,92 @@
+{
+  "basic": {
+    "name": "陈明远（示例）",
+    "gender": "男",
+    "id_type": "居民身份证",
+    "id_number": "110105200205180017",
+    "phone": "13800138000",
+    "email": "chenmingyuan.demo@example.com",
+    "birthday": "2002-05-18",
+    "ethnicity": "汉族",
+    "political_status": "共青团员",
+    "hometown": "浙江省杭州市",
+    "current_city": "北京市",
+    "marital_status": "未婚",
+    "emergency_contact": {
+      "name": "陈建国",
+      "relation": "父亲",
+      "phone": "13900139000"
+    }
+  },
+  "job_preferences": {
+    "recruit_type": "校招",
+    "target_roles": ["后端开发", "Java后端开发", "Agent开发工程师"],
+    "expected_cities": ["北京", "上海", "杭州", "深圳"],
+    "expected_salary": "面议",
+    "available_date": "随时到岗",
+    "graduation_year": "2026",
+    "industries": ["互联网", "AI大模型", "金融科技"]
+  },
+  "education": [
+    {
+      "school": "示例理工大学",
+      "degree": "硕士",
+      "major": "计算机科学与技术",
+      "college": "计算机学院",
+      "start_date": "2024-09",
+      "end_date": "2026-06",
+      "gpa": "3.82/4.0（前10%）",
+      "is_highest": true
+    },
+    {
+      "school": "示例理工大学",
+      "degree": "本科",
+      "major": "软件工程",
+      "college": "软件学院",
+      "start_date": "2020-09",
+      "end_date": "2024-06",
+      "gpa": "3.75/4.0",
+      "is_highest": false
+    }
+  ],
+  "english": {
+    "cet4_score": "595",
+    "cet6_score": "562",
+    "ielts_or_toefl": ""
+  },
+  "internships": [
+    {
+      "company": "星辰云科技（示例）",
+      "department": "基础架构部",
+      "role": "Java后端开发实习生",
+      "start_date": "2025-06",
+      "end_date": "2025-09",
+      "city": "北京",
+      "description": "参与订单中心核心服务重构，引入 Redis 多级缓存与本地布隆过滤器，高峰期 P99 接口延迟降低 38%。\n基于 Spring Boot + Kafka 搭建异步对账流水线，日均稳定处理 120 万条交易事件并实现幂等重试。"
+    }
+  ],
+  "projects": [
+    {
+      "name": "智能求职与简历自动化工作流引擎",
+      "role": "核心开发者",
+      "start_date": "2025-10",
+      "end_date": "2025-12",
+      "tech_stack": "Python, LLM Agent, MCP, Edge Headless",
+      "description": "设计本地化简历档案校验与企业官网特征匹配引擎，实现多格式 A4 PDF/Word 简历自动生成。\n结合桌面 UI 自动化与短信验证码协作协议，完成多平台网申填表闭环。",
+      "link": ""
+    }
+  ],
+  "skills": ["Java", "Spring Boot", "Python", "Go", "MySQL", "Redis", "Kafka", "LLM", "Agent", "Docker"],
+  "awards": [
+    "ACM-ICPC 区域赛银奖",
+    "研究生国家奖学金"
+  ],
+  "links": {
+    "github": "https://github.com/example-candidate",
+    "portfolio": "",
+    "blog": ""
+  },
+  "self_evaluation": "计算机科班硕博/本硕背景，具备扎实的高并发 Java 后端开发与 Python AI Agent 工程实践经验。熟悉分布式缓存、消息队列及主流大模型应用架构，注重代码质量与自动化工程落地。",
+  "resume_pdf": "",
+  "custom_qa": {}
+}

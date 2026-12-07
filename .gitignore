@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Sensitive candidate PII & generated output (never commit!)
+profile.json
+applications.json
+custom_portals.json
+generated_resumes/
+*.pdf
+*.docx
+!examples/*.pdf
+!examples/*.docx

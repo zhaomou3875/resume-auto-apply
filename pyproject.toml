@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resume-auto-apply"
+version = "1.1.0"
+description = "Local-first candidate profile manager, ATS resume generator, company matcher, and desktop-automation career portal application assistant."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+keywords = ["resume", "job-application", "ats", "automation", "antigravity-skill", "mcp"]
+dependencies = []
+
+[project.optional-dependencies]
+full = [
+  "python-docx>=1.1.0",
+  "reportlab>=4.0.0",
+  "pypdf>=4.0.0",
+]
+
+[project.scripts]
+resume-auto-apply = "job_apply_tool:main"
+
+[tool.setuptools]
+package-dir = {"" = "skills/resume-auto-apply/scripts"}
+py-modules = ["job_apply_tool", "profile_core", "resume_generator", "web_ui"]
